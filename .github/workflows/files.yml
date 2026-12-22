@@ -1,0 +1,48 @@
+name: Download Dota 2 Game Files
+
+on:
+  schedule:
+    # Once a week, on Sunday morning.
+    # Enough for now, dota-api is still in development
+    - cron: "0 4 * * 0"
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download new game files
+        run: |
+          node index.js "$STEAM_USERNAME" "$STEAM_PASSWORD"
+          echo "MANIFEST_ID=$(cat static/manifestId.txt)" >> "$GITHUB_ENV"
+        env:
+          STEAM_USERNAME: ${{ secrets.USERNAME }}
+          STEAM_PASSWORD: ${{ secrets.PASSWORD }}
+
+      - name: Commit changes
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "manifest ${{ env.MANIFEST_ID }}"
+
+      - name: Update dota-image-tracker
+        if: steps.commit.outputs.changes_detected == 'true'
+        run: gh api repos/ByMykel/dota-image-tracker/dispatches -f event_type=game-files-updated
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
