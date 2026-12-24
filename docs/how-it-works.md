@@ -12,7 +12,7 @@ A [workflow](https://github.com/ByMykel/dota-file-tracker/blob/main/.github/work
 
 ## Downloading the files {#downloading}
 
-The game files are split into hundreds of `pak01_XXX.vpk` archives. `pak01_dir.vpk` is the index that says which archive has each file, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads it first, and then only the parts of the archives with the files that [`index.ts`](https://github.com/ByMykel/dota-file-tracker/blob/main/index.ts) asks for:
+The game files are split into hundreds of `pak01_XXX.vpk` archives. `pak01_dir.vpk` is the index that says which archive has each file, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads it first, and then only the parts of the archives with the files that [`download-files.ts`](https://github.com/ByMykel/dota-file-tracker/blob/main/download-files.ts) asks for:
 
 ```txt Game files
 scripts/items/items_game.txt
@@ -53,7 +53,7 @@ After that, the workflow saves the files in [`static`](https://github.com/ByMyke
 
 The game has 28 languages, but only English is saved here. In all of them the texts would be around 260 MB. To save more, add their files:
 
-```js index.ts
+```js download-files.ts
 files: [
     "resource/localization/items_spanish.txt",
     "resource/localization/dota_spanish.txt",

@@ -4,7 +4,7 @@
 
 Dota 2 game files, parsed to JSON.
 
-[Docs](https://bymykel.com/dota-file-tracker/) · [Report an issue](https://github.com/ByMykel/dota-file-tracker/issues)
+[Docs](https://bymykel.com/dota-file-tracker/)
 
 </div>
 
