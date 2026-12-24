@@ -1,0 +1,11 @@
+{
+    "madeWith": {
+        "library": "0.1.0",
+        "indent": 0
+    },
+    "files": {
+        "scripts/items/items_game.txt": "3a280611",
+        "resource/localization/items_english.txt": "298e1cb4",
+        "resource/localization/dota_english.txt": "cbc8650b"
+    }
+}
