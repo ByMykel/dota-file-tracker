@@ -4,7 +4,7 @@ export default {
     title: "Dota 2 File Tracker",
     url: "https://bymykel.com/dota-file-tracker/",
     repo: "https://github.com/ByMykel/dota-file-tracker",
-    assets: ["favicon.svg", "llms.txt"],
+    assets: ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "llms.txt"],
     nav: [{ title: "Overview", pages: ["index", "how-it-works"] }],
     sites: [
         { group: "Dota 2", name: "API", url: "https://bymykel.com/dota-api/" },

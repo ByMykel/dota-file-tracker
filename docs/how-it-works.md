@@ -3,9 +3,16 @@ title: How it works
 description: How the files get from the game to this repo.
 ---
 
-## Game files {#game-files}
+## New versions {#new-versions}
 
-They're inside a VPK archive of the game, `pak01_dir.vpk`:
+A [workflow](https://github.com/ByMykel/dota-file-tracker/blob/main/.github/workflows/update.yml) looks for a new version of the game. If the manifest id is the same as the one in [`manifestId.txt`](https://github.com/ByMykel/dota-file-tracker/blob/main/static/manifestId.txt), it stops there. If it's new, only the files that changed are downloaded.
+
+> [!NOTE]
+> It runs once a week, on Sunday morning. That's enough for now, as dota-api is still in development, but it can change later.
+
+## Downloading the files {#downloading}
+
+The game files are split into hundreds of `pak01_XXX.vpk` archives. `pak01_dir.vpk` is the index that says which archive has each file, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads it first, and then only the parts of the archives with the files that [`index.ts`](https://github.com/ByMykel/dota-file-tracker/blob/main/index.ts) asks for:
 
 ```txt Game files
 scripts/items/items_game.txt
@@ -13,15 +20,9 @@ resource/localization/items_english.txt
 resource/localization/dota_english.txt
 ```
 
-The index says in which numbered archive each file is (`pak01_000.vpk`, `pak01_001.vpk`...).
-
-## Updates {#updates}
-
-A workflow looks for a new version of the game once a week, on Sunday morning. That's enough for now, as dota-api is still in development, but it can change later. If there is a new version, it downloads the index and only the archives it needs from Steam with [steam-user](https://github.com/DoctorMcKay/node-steam-user). The version is saved in `manifestId.txt`.
-
 ## Parsing them {#parsing}
 
-They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format, and the script converts them to JSON.
+They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format, and `steam-game-files` converts them to JSON.
 
 ```txt items_game.txt
 "4041"
@@ -46,12 +47,17 @@ They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValue
 
 Every value is a string, numbers too. If a section is repeated, it's merged into one. The bonus drops of a treasure, like `additional_drop`, are always an array, as a treasure can have several.
 
+After that, the workflow saves the files in [`static`](https://github.com/ByMykel/dota-file-tracker/tree/main/static) and commits them as `manifest <id>`.
+
 ## Other languages {#languages}
 
-The game has 28 languages, but only English is saved here. In all of them the texts would be around 260 MB. To save more, set `LANGUAGES` with the names the game uses:
+The game has 28 languages, but only English is saved here. In all of them the texts would be around 260 MB. To save more, add their files:
 
-```sh Terminal
-LANGUAGES=english,spanish,russian node index.js <username> <password>
+```js index.ts
+files: [
+    "resource/localization/items_spanish.txt",
+    "resource/localization/dota_spanish.txt",
+],
 ```
 
 ## Other repos {#other-repos}

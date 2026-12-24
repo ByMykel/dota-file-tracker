@@ -5,7 +5,10 @@ description: Dota 2 game files, parsed to JSON.
 
 ## items_game.json {#items-game}
 
-The data of every item in the game, inside the `items_game` key. It's around 41 MB, so download it once and keep a copy.
+The data of every item in the game, inside the `items_game` key.
+
+> [!TIP]
+> It's around 41 MB, so download it once and keep a copy.
 
 ```txt URL
 https://raw.githubusercontent.com/ByMykel/dota-file-tracker/main/static/items_game.json

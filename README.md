@@ -4,7 +4,7 @@
 
 Dota 2 game files, parsed to JSON.
 
-[Docs](https://bymykel.github.io/dota-file-tracker/) · [Report an issue](https://github.com/ByMykel/dota-file-tracker/issues)
+[Docs](https://bymykel.com/dota-file-tracker/) · [Report an issue](https://github.com/ByMykel/dota-file-tracker/issues)
 
 </div>
 
@@ -27,9 +27,9 @@ https://raw.githubusercontent.com/ByMykel/dota-file-tracker/main/static/dota_eng
 
 ## How it works
 
-A workflow checks once a week if there is a new version of the game. That's enough for now, as [dota-api](https://github.com/ByMykel/dota-api) is still in development. When there is one, it downloads the files from Steam with [`steam-user`](https://github.com/DoctorMcKay/node-steam-user) and converts them from Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON.
+A workflow checks once a week if there is a new version of the game. That's enough for now, as [dota-api](https://github.com/ByMykel/dota-api) is still in development. When there is one, it downloads the files from Steam and converts them from Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON, with [`steam-game-files`](https://github.com/ByMykel/steam-game-files).
 
-[How it works](https://bymykel.github.io/dota-file-tracker/how-it-works.html) explains the whole process.
+[How it works](https://bymykel.com/dota-file-tracker/how-it-works.html) explains the whole process.
 
 ## License
 

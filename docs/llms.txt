@@ -2,7 +2,7 @@
 
 > Dota 2 game files, parsed to JSON.
 
-- Docs: https://bymykel.github.io/dota-file-tracker/
+- Docs: https://bymykel.com/dota-file-tracker/
 - Source: https://github.com/ByMykel/dota-file-tracker
 
 ## items_game.json
@@ -25,6 +25,6 @@ https://raw.githubusercontent.com/ByMykel/dota-file-tracker/main/static/dota_eng
 
 ## How it works
 
-1. The files are inside `pak01_dir.vpk`. A workflow looks for a new version of the game once a week for now (Sunday morning), as dota-api is still in development. It downloads the archives it needs from Steam and saves the version in `manifestId.txt`.
+1. The files are inside `pak01_dir.vpk`. A workflow looks for a new version of the game once a week for now (Sunday morning), as dota-api is still in development. It downloads the parts it needs from Steam with `steam-game-files` (https://github.com/ByMykel/steam-game-files) and saves the version in `manifestId.txt`.
 2. They're converted from Valve's KeyValues format to JSON. Every value is a string. If a section is repeated, it's merged into one, except the bonus drops of a loot list (`additional_drop`, `escalating_chance_drop` and `escalating_chance_drop_by_rarity`), which are arrays.
-3. Only English is saved. Other languages can be saved with `LANGUAGES=english,spanish`.
+3. Only English is saved. Other languages can be saved by adding their files to `index.ts`.

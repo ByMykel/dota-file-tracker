@@ -6,6 +6,6 @@
         "docs": "npx --yes github:ByMykel/littledocs build docs"
     },
     "dependencies": {
-        "steam-user": "^5.3.0"
+        "steam-game-files": "github:ByMykel/steam-game-files"
     }
 }
