@@ -47,7 +47,7 @@ They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValue
 
 Every value is a string, numbers too. If a section is repeated, it's merged into one. The bonus drops of a treasure, like `additional_drop`, are always an array, as a treasure can have several.
 
-After that, the workflow saves the files in [`static`](https://github.com/ByMykel/dota-file-tracker/tree/main/static) and commits them as `manifest <id>`.
+After that, the workflow saves the files in [`static`](https://github.com/ByMykel/dota-file-tracker/tree/main/static) and commits them as `chore: update game files (manifest <id>)`.
 
 ## Other languages {#languages}
 
